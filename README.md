@@ -14,7 +14,7 @@
 如果镜像拉取失败，请B站发私信，或提issues，  
 华为云上的镜像仓库默认推送的镜像不是公开的，有可能是我忘记设置公开了。
 
-当前制作镜像版本(或截止更新日期)：0.1.0 2025年10月30日
+当前制作镜像版本(或截止更新日期)：0.1.2
 
 首先感谢原作者的开源。  
 原项目没有docker镜像，我制作了docker镜像。包含两个版本，一个基础版本，没有拓展包，一个带常用拓展包的版本。
@@ -51,20 +51,20 @@
 - 国内仓库
   - 基础版本
     ```bash
-    swr.cn-north-4.myhuaweicloud.com/firfe/freekill:0.1.0
+    swr.cn-north-4.myhuaweicloud.com/firfe/freekill:0.1.2
     ```
   - 带常用拓展包的版本
     ```bash
-    swr.cn-north-4.myhuaweicloud.com/firfe/freekill:0.1.0-kz
+    swr.cn-north-4.myhuaweicloud.com/firfe/freekill:0.1.2-kz
     ```
 - DockerHub仓库
   - 基础版本
     ```bash
-    firfe/freekill:0.1.0
+    firfe/freekill:0.1.2
     ```
   - 带常用拓展包的版本
     ```bash
-    firfe/freekill:0.1.0-kz
+    firfe/freekill:0.1.2-kz
     ```
 
 > 数据目录可以不映射，不过重启后，用户数据，后面自己安装的拓展包，都会丢失。  
@@ -84,7 +84,7 @@ docker run -dit \
 -p 9527:9527 \
 -v ./server:/app/server \
 -v ./packages:/app/packages \
-swr.cn-north-4.myhuaweicloud.com/firfe/freekill:0.1.0-kz
+swr.cn-north-4.myhuaweicloud.com/firfe/freekill:0.1.2-kz
 ```
 
 ## compose 文件部署 👍推荐
@@ -95,7 +95,7 @@ name: freekill
 services:
   freekill:
     container_name: freekill
-    image: swr.cn-north-4.myhuaweicloud.com/firfe/freekill:0.1.0-kz
+    image: swr.cn-north-4.myhuaweicloud.com/firfe/freekill:0.1.2-kz
     network_mode: bridge
     restart: always
     tty: true

@@ -10,6 +10,9 @@ RUN mv /freekill-asio-static /app
 
 WORKDIR /app
 
+## 删除日志文件
+RUN rm -f /app/freekill.log
+
 ## 设置权限
 RUN chmod -R 777 /app
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
